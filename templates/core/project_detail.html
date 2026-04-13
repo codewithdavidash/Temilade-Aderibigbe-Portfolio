@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} | Project Detail{% endblock %}
+
+{% block content %}
+<section class="section pt-6 pb-0">
+    <div class="container">
+        <nav class="breadcrumb mono is-size-7 mb-5" aria-label="breadcrumbs">
+            <ul>
+                <li><a href="{% url 'core:index' %}" class="has-text-grey">Home</a></li>
+                <li><a href="{% url 'core:index' %}#projects" class="has-text-grey">Projects</a></li>
+                <li class="is-active"><a href="#" aria-current="page" style="color: var(--primary-pink);">{{ project.title }}</a></li>
+            </ul>
+        </nav>
+
+        <div class="columns is-vcentered">
+            <div class="column is-7" data-aos="fade-up">
+                <h1 class="serif is-size-1-tablet is-size-2-mobile has-text-weight-bold mb-4">
+                    {{ project.title }}
+                </h1>
+                <p class="is-size-4 has-text-grey-darker mb-6" style="max-width: 600px;">
+                    {{ project.short_summary|default:"A deep dive into the architecture, challenges, and results of this engineering solution." }}
+                </p>
+                
+                <div class="level is-mobile mb-6">
+                    <div class="level-left">
+                        <div class="level-item mr-6">
+                            <div>
+                                <p class="is-size-7 is-uppercase has-text-grey has-text-weight-bold mb-1">Role</p>
+                                <p class="has-text-weight-semibold">Lead Engineer</p>
+                            </div>
+                        </div>
+                        <div class="level-item">
+                            <div>
+                                <p class="is-size-7 is-uppercase has-text-grey has-text-weight-bold mb-1">Year</p>
+                                <p class="has-text-weight-semibold">{{ project.date|date:"Y"|default:"2026" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="column is-4 is-offset-1" data-aos="fade-left">
+                <div class="box p-5" style="border-radius: 15px; border: 1px solid var(--petal-accent); background: var(--blush-pink);">
+                    <h4 class="has-text-weight-bold mb-3" style="color: var(--primary-pink);">Tech Stack</h4>
+                    <div class="tags">
+                        {% for tech in project.tech_stack.split %}
+                        <span class="tag is-white is-rounded has-text-weight-medium" style="color: var(--deep-rose);">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    {% if project.live_url %}
+                    <hr style="background-color: var(--petal-accent); height: 1px; margin: 1.5rem 0;">
+                    <a href="{{ project.live_url }}" target="_blank" class="button is-fullwidth is-rounded" style="background: var(--primary-pink); color: white; border: none; font-weight: 600;">
+                        View Live Site
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="project-hero-image" data-aos="zoom-in">
+            <figure class="image overflow-hidden" style="border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+                <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}" style="width: 100%; object-fit: cover;">
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section class="section py-6">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-8">
+                <div class="content is-size-5 has-text-grey-darker" data-aos="fade-up">
+                    <h2 class="serif is-size-2 has-text-weight-bold has-text-black mb-5">The Challenge</h2>
+                    {{ project.description|linebreaks }}
+
+                    {% if project.technical_details %}
+                    <h2 class="serif is-size-2 has-text-weight-bold has-text-black mt-6 mb-5">Execution & Strategy</h2>
+                    {{ project.technical_details|linebreaks }}
+                    {% endif %}
+                </div>
+
+                <div class="mt-6 pt-6" style="border-top: 1px solid var(--blush-pink);">
+                    <div class="level is-mobile">
+                        <div class="level-left">
+                            <a href="{% url 'core:index' %}#projects" class="has-text-weight-bold" style="color: var(--primary-pink);">
+                                <span class="icon"><i class="fas fa-arrow-left"></i></span> 
+                                Back to All Work
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section py-6 mb-6">
+    <div class="container">
+        <div class="box p-6 has-text-centered" style="background: var(--midnight); border-radius: 30px;" data-aos="zoom-in">
+            <h2 class="serif is-size-2 has-text-white mb-4">Like what you see?</h2>
+            <p class="is-size-5 mb-6" style="color: var(--petal-accent); opacity: 0.8;">Let's discuss how I can bring this same level of engineering to your team.</p>
+            <a href="mailto:{{ profile.email }}" class="button is-large is-rounded px-6" style="background: var(--primary-pink); color: white; border: none; font-weight: 700;">
+                Start a Conversation
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .content h2 {
+        color: var(--midnight);
+        margin-top: 2.5rem;
+    }
+    .content p {
+        line-height: 1.8;
+    }
+</style>
+{% endblock %}

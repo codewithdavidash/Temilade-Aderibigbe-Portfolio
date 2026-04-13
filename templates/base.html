@@ -1,0 +1,249 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="has-spaced-navbar-fixed-top">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <title>{% block title %}Tems | Senior Fullstack Engineer{% endblock %}</title>
+    <meta name="description" content="Portfolio of Tems - Expert Software Engineer specializing in Python, Django, and modern Web Architectures.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --deep-rose: #831843;
+            --primary-pink: #db2777;
+            --blush-pink: #fdf2f8;
+            --petal-accent: #fbcfe8;
+            --midnight: #1e1b4b;
+            
+            --font-display: 'Fraunces', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --transition-smooth: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--midnight);
+            background-color: #ffffff;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Soft Design Grid - simplified for a cleaner look */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: radial-gradient(var(--petal-accent) 0.5px, transparent 0.5px);
+            background-size: 40px 40px;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .serif { font-family: var(--font-display); }
+        .mono { font-family: var(--font-mono); font-size: 0.85em; }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--blush-pink);
+            height: 5.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-item {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--midnight) !important;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-item:hover {
+            color: var(--primary-pink) !important;
+            background: transparent !important;
+        }
+
+        /* Clean Loader */
+        #site-loader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #fff;
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .simple-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--blush-pink);
+            border-top: 3px solid var(--primary-pink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .footer-premium {
+            background: var(--midnight);
+            color: #fff;
+            padding: 6rem 1.5rem 3rem;
+        }
+
+        .footer-link {
+            transition: var(--transition-smooth);
+            opacity: 0.7;
+        }
+        .footer-link:hover {
+            opacity: 1;
+            color: var(--primary-pink) !important;
+            transform: translateX(5px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-pink), #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hover-lift {
+            transition: var(--transition-smooth);
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="has-navbar-fixed-top">
+
+    <div id="site-loader">
+        <div class="has-text-centered">
+            <div class="simple-spinner mb-4"></div>
+            <p class="serif is-size-5 gradient-text has-text-weight-bold">Tems</p>
+        </div>
+    </div>
+
+    <nav class="navbar is-fixed-top" role="navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="{% url 'core:index' %}">
+                    <span class="serif is-size-4 has-text-weight-bold gradient-text">Tems</span>
+                </a>
+                <a role="button" class="navbar-burger" data-target="mainNav">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div id="mainNav" class="navbar-menu">
+                <div class="navbar-end">
+                    <a href="#about" class="navbar-item">About</a>
+                    <a href="#projects" class="navbar-item">Work</a>
+                    <a href="#experience" class="navbar-item">Experience</a>
+                    <div class="navbar-item">
+                        <a href="mailto:{{ profile.email }}" class="button is-rounded px-5" style="background: var(--primary-pink); color: white; border: none; font-weight: 600;">
+                            Get in touch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="columns is-multiline">
+                <div class="column is-5">
+                    <h2 class="serif is-size-2 mb-4 gradient-text">Tems.</h2>
+                    <p class="is-size-6 mb-6" style="color: var(--petal-accent); opacity: 0.8;">
+                        Building scalable solutions and high-performance architectures <br> 
+                        with a focus on clean, sustainable code.
+                    </p>
+                    <div class="social-links">
+                        <a href="{{ profile.github_url }}" class="mr-5 has-text-white is-size-4 hover-lift is-inline-block"><i class="fab fa-github"></i></a>
+                        <a href="{{ profile.linkedin_url }}" class="has-text-white is-size-4 hover-lift is-inline-block"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="column is-3 is-offset-1">
+                    <h4 class="has-text-weight-bold is-uppercase is-size-7 mb-4" style="color: var(--primary-pink); letter-spacing: 1px;">Navigation</h4>
+                    <ul class="is-size-6">
+                        <li class="mb-3"><a href="#about" class="has-text-white footer-link">About Me</a></li>
+                        <li class="mb-3"><a href="#projects" class="has-text-white footer-link">Case Studies</a></li>
+                        <li class="mb-3"><a href="#experience" class="has-text-white footer-link">Experience</a></li>
+                    </ul>
+                </div>
+
+                <div class="column is-3">
+                    <h4 class="has-text-weight-bold is-uppercase is-size-7 mb-4" style="color: var(--primary-pink); letter-spacing: 1px;">Contact</h4>
+                    <p class="is-size-6 has-text-white mb-2">{{ profile.email }}</p>
+                    <p class="is-size-7" style="color: var(--petal-accent); opacity: 0.7;">Currently based in Lagos, Nigeria.</p>
+                </div>
+            </div>
+
+            <hr style="background-color: rgba(255,255,255,0.1); margin: 50px 0;">
+
+            <div class="level is-size-7" style="opacity: 0.5;">
+                <div class="level-left">
+                    <p>&copy; 2026 Aderibigbe Temilade. All rights reserved.</p>
+                </div>
+                <div class="level-right">
+                    <span>Designed & Built with Django & Bulma</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init AOS
+        AOS.init({ duration: 800, once: true });
+
+        // Simple Loader Handler
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('site-loader');
+            setTimeout(() => {
+                loader.style.transition = '0.5s';
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 800);
+        });
+
+        // Bulma Burger
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            $navbarBurgers.forEach( el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

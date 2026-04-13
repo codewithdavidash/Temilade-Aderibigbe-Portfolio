@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero is-fullheight" id="about" style="position: relative; overflow: hidden; background: #fff;">
+    <div style="position: absolute; top: -10%; right: -5%; width: 60%; height: 80%; background: radial-gradient(circle, rgba(219,39,119,0.08) 0%, rgba(255,255,255,0) 70%); z-index: 0;"></div>
+    
+    <div class="hero-body">
+        <div class="container">
+            <div class="columns is-vcentered is-reversed-mobile">
+                <div class="column is-7" data-aos="fade-right">
+                    <div class="mb-5 is-flex is-align-items-center">
+                        <span class="tag is-rounded has-text-weight-semibold" style="background: var(--blush-pink); color: var(--primary-pink); border: 1px solid var(--petal-accent);">
+                            Available for new projects
+                        </span>
+                    </div>
+                    
+                    <h1 class="serif mb-6" style="font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em;">
+                        Building <span class="gradient-text">Architectures</span> <br> 
+                        <span class="is-size-3-mobile">that drive innovation.</span>
+                    </h1>
+                    
+                    <p class="is-size-4-tablet is-size-5-mobile mb-6 has-text-grey-darker" style="max-width: 650px; line-height: 1.6;">
+                        {{ profile.bio|default:"Senior Fullstack Engineer specializing in building robust, scalable solutions with Python, Django, and modern cloud infrastructures." }}
+                    </p>
+                    
+                    <div class="buttons AreResponsive">
+                        <a href="#projects" class="button is-large is-rounded px-6 hover-lift is-fullwidth-mobile" style="background: var(--primary-pink); color: white; border: none;">
+                            <strong>View My Work</strong>
+                        </a>
+                        <a href="{{ profile.github_url }}" class="button is-white is-large is-rounded px-6 hover-lift is-fullwidth-mobile" style="border: 1px solid var(--petal-accent);">
+                            <span class="icon"><i class="fab fa-github"></i></span>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-6 pt-5" style="border-top: 1px solid var(--blush-pink);">
+                        <p class="is-size-7 is-uppercase has-text-grey has-text-weight-bold mb-4">Core Expertise</p>
+                        <div class="level is-mobile" style="max-width: 450px;">
+                            <div class="level-left">
+                                <div class="level-item mr-5" title="Python"><i class="fab fa-python fa-2x has-text-grey-light"></i></div>
+                                <div class="level-item mr-5" title="AWS"><i class="fab fa-aws fa-2x has-text-grey-light"></i></div>
+                                <div class="level-item mr-5" title="Docker"><i class="fab fa-docker fa-2x has-text-grey-light"></i></div>
+                                <div class="level-item mr-5" title="PostgreSQL"><i class="fas fa-database fa-lg has-text-grey-light"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="column is-4 is-offset-1" data-aos="fade-left" data-aos-delay="200">
+                    <div class="profile-frame" style="position: relative;">
+                        <div class="image-container" style="background: #fff; border: 1px solid var(--petal-accent); border-radius: 20px; overflow: hidden; box-shadow: 20px 20px 0px var(--blush-pink); position: relative;">
+                            <div style="width: 100%; padding-top: 125%; position: relative; background: #eee;">
+                                <img src="{% static '2.jpeg' %}" 
+                                     alt="{{ profile.name|default:'Aderibigbe Temilade' }}" 
+                                     style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                            </div>
+                            <div class="p-4 has-text-weight-bold has-text-centered" style="background: #fff; border-top: 1px solid var(--petal-accent); color: var(--primary-pink);">
+                                {{ profile.name|default:"Aderibigbe Temilade" }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section py-6" id="projects">
+    <div class="container">
+        <div class="mb-6" data-aos="fade-up">
+            <p class="is-size-7 is-uppercase has-text-weight-bold mb-2" style="color: var(--primary-pink);">Case Studies</p>
+            <h2 class="serif is-size-1-tablet is-size-2-mobile has-text-weight-bold">Selected Projects</h2>
+        </div>
+
+        {% for project in featured_projects %}
+        <div class="columns is-vcentered mb-6 py-6" style="border-bottom: 1px solid var(--blush-pink);">
+            <div class="column is-6 {% if not forloop.counter|divisibleby:2 %}is-order-2-mobile{% endif %}" data-aos="fade-up">
+                <div class="project-mockup" style="position: relative;">
+                    <div class="box p-0 overflow-hidden hover-lift" style="border-radius: 12px; border: 1px solid var(--petal-accent); box-shadow: 0 10px 30px rgba(219,39,119,0.1);">
+                        <img src="{{ project.thumbnail.url|default:'https://via.placeholder.com/800x500' }}" alt="{{ project.title }}" style="width: 100%; display: block;">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="column is-5 {% if forloop.counter|divisibleby:2 %}is-offset-1{% else %}mr-auto{% endif %}" data-aos="fade-up">
+                <div class="has-text-grey-light has-text-weight-bold is-size-6 mb-3">
+                    Project 0{{ forloop.counter }}
+                </div>
+                <h3 class="serif title is-2 mt-2 mb-4">{{ project.title }}</h3>
+                <div class="content is-size-5-tablet is-size-6-mobile has-text-grey-darker mb-5">
+                    {{ project.description|truncatewords:40 }}
+                </div>
+                <div class="tags mb-5">
+                    {% for tech in project.tech_stack.split %}
+                    <span class="tag is-light is-rounded" style="background: var(--blush-pink); color: var(--deep-rose);">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+                <a href="{% url 'core:project_detail' project.slug %}" class="button is-rounded is-outlined is-fullwidth-mobile" style="border-color: var(--primary-pink); color: var(--primary-pink); font-weight: 600;">
+                    View Project Details
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section py-6" id="experience" style="background: #fafafa;">
+    <div class="container">
+        <div class="columns">
+            <div class="column is-4" data-aos="fade-right">
+                <h2 class="serif is-size-2 has-text-weight-bold mb-4">Professional <br>Journey</h2>
+                <p class="has-text-grey mb-5">Over 8 years of engineering experience across diverse industries.</p>
+                
+                <div class="mt-6 is-hidden-mobile">
+                    <div class="box p-5" style="border-radius: 12px; background: var(--midnight); border-left: 5px solid var(--primary-pink);">
+                        <p class="has-text-white is-size-7 is-uppercase has-text-weight-bold mb-2">Current Status</p>
+                        <p style="color: var(--petal-accent); font-weight: 700;">Open to Senior Engineering Opportunities</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="column is-7 is-offset-1">
+                {% for job in experience %}
+                <div class="mb-6 pb-6" style="border-bottom: 1px dashed var(--blush-pink);" data-aos="fade-up">
+                    <div class="is-flex is-justify-content-space-between is-align-items-start mb-2">
+                        <div>
+                            <h3 class="is-size-4 is-size-5-mobile has-text-weight-bold">{{ job.role }}</h3>
+                            <p class="is-size-5-tablet is-size-6-mobile has-text-weight-semibold" style="color: var(--primary-pink);">{{ job.company }}</p>
+                        </div>
+                        <span class="tag is-rounded is-hidden-mobile" style="background: var(--blush-pink); color: var(--primary-pink); font-weight: 600;">
+                            {{ job.start_date|date:"Y" }} - {% if job.is_current %}Present{% else %}{{ job.end_date|date:"Y" }}{% endif %}
+                        </span>
+                    </div>
+                    <div class="content has-text-grey-darker mt-4">
+                        {{ job.description|linebreaks }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section py-6" style="background: var(--midnight); border-radius: 40px 40px 0 0;">
+    <div class="container py-6">
+        <div class="columns is-centered">
+            <div class="column is-8 has-text-centered" data-aos="zoom-in">
+                <h2 class="serif is-size-1-tablet is-size-2-mobile has-text-white mb-5">Let’s work together</h2>
+                <p class="is-size-4-tablet is-size-5-mobile mb-6" style="color: var(--petal-accent); opacity: 0.8; max-width: 600px; margin: 0 auto;">
+                    I am currently considering new engineering leadership and development opportunities.
+                </p>
+                <a href="mailto:{{ profile.email }}" class="button is-large px-6 is-rounded is-fullwidth-mobile" style="background: var(--primary-pink); color: white; border: none; font-weight: 800;">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    @media screen and (max-width: 768px) {
+        .is-reversed-mobile {
+            display: flex;
+            flex-direction: column-reverse;
+        }
+        .hero-body {
+            padding-top: 5rem;
+            padding-bottom: 3rem;
+        }
+        .image-container {
+            margin-bottom: 3rem;
+            box-shadow: 10px 10px 0px var(--blush-pink) !important;
+        }
+    }
+
+    .button:hover {
+        transform: translateY(-2px);
+        transition: all 0.3s ease;
+    }
+
+    .image-container {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+</style>
+{% endblock %}
